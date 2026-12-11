@@ -3,6 +3,7 @@ package models
 import (
 	"context"
 	"fmt"
+	"strings"
 
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
@@ -418,12 +419,27 @@ type MapPoint struct {
 	ShortID string             `bson:"short_id"`
 	Loc     GeoPoint           `bson:"loc"`
 	Price   *Price             `bson:"price"`
+	Chips   []string           `bson:"chips"`
+}
+
+// warehouseTypeChipPrefix marks the warehouse.type option among a listing's chips.
+const warehouseTypeChipPrefix = "warehouse.type:"
+
+// WarehouseType is the pin's warehouse.type option ("general", "ftwz",
+// "bonded"), "" when the listing has none.
+func (p MapPoint) WarehouseType() string {
+	for _, c := range p.Chips {
+		if t, ok := strings.CutPrefix(c, warehouseTypeChipPrefix); ok {
+			return t
+		}
+	}
+	return ""
 }
 
 // SearchMapPoints returns every match's pin (unpaginated, D-077); with near,
 // only those within maxMeters.
 func SearchMapPoints(ctx context.Context, match bson.M, near *GeoPoint, maxMeters float64) ([]MapPoint, error) {
-	proj := bson.M{"status": 1, "short_id": 1, "loc": 1, "price": 1}
+	proj := bson.M{"status": 1, "short_id": 1, "loc": 1, "price": 1, "chips": 1}
 	if near != nil {
 		cur, err := warehouses().Aggregate(ctx, mongo.Pipeline{
 			geoNearStage(*near, maxMeters, match),

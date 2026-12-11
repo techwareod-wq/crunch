@@ -65,7 +65,9 @@ func (s *svc) countryMap(ctx context.Context, country string) (dto.MapResponse, 
 	if err != nil {
 		return dto.MapResponse{}, "", err
 	}
-	etag := fmt.Sprintf(`"map-%s-%d"`, country, v)
+	// "map2": points gained a 5th element (type); a new prefix keeps browsers
+	// from revalidating a cached 4-element body with a 304.
+	etag := fmt.Sprintf(`"map2-%s-%d"`, country, v)
 	s.mapMu.Lock()
 	e, ok := s.mapCache[country]
 	s.mapMu.Unlock()
@@ -86,7 +88,7 @@ func (s *svc) countryMap(ctx context.Context, country string) (dto.MapResponse, 
 // buildMap turns pins into compact points with a price band (0 = no
 // price, 1–3 = cheapest → dearest third of the priced pins) and a bbox.
 func buildMap(pts []models.MapPoint) dto.MapResponse {
-	resp := dto.MapResponse{Points: make([][4]any, 0, len(pts)), BBox: []float64{}, Total: len(pts)}
+	resp := dto.MapResponse{Points: make([][5]any, 0, len(pts)), BBox: []float64{}, Total: len(pts)}
 	var prices []float64
 	for _, p := range pts {
 		if p.Price != nil && p.Price.PerSqmMonth > 0 {
@@ -104,7 +106,7 @@ func buildMap(pts []models.MapPoint) dto.MapResponse {
 	bbox := []float64{math.Inf(1), math.Inf(1), math.Inf(-1), math.Inf(-1)}
 	for _, p := range pts {
 		lng, lat := p.Loc.Coordinates[0], p.Loc.Coordinates[1]
-		resp.Points = append(resp.Points, [4]any{p.ShortID, lat, lng, band(p.Price)})
+		resp.Points = append(resp.Points, [5]any{p.ShortID, lat, lng, band(p.Price), p.WarehouseType()})
 		bbox[0], bbox[1] = math.Min(bbox[0], lng), math.Min(bbox[1], lat)
 		bbox[2], bbox[3] = math.Max(bbox[2], lng), math.Max(bbox[3], lat)
 	}

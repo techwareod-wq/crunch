@@ -258,14 +258,20 @@ func TestMapBandsAndCache(t *testing.T) {
 		return p
 	}
 	h.store.points = []models.MapPoint{pt("a", 18, 73, 100), pt("b", 19, 72, 200), pt("c", 20, 74, 300), pt("d", 17, 75, 0)}
+	h.store.points[0].Chips = []string{"industry:pharma", "warehouse.type:ftwz"}
+	h.store.points[1].Chips = []string{"warehouse.type:bonded"}
 	h.store.catalogV = 4
 	resp, etag, err := h.svc.Map(ctx, nil, "in", false)
-	if err != nil || etag != `"map-IN-4"` || resp.Total != 4 {
+	if err != nil || etag != `"map2-IN-4"` || resp.Total != 4 {
 		t.Fatalf("%+v %q %v", resp, etag, err)
 	}
 	bands := []any{resp.Points[0][3], resp.Points[1][3], resp.Points[2][3], resp.Points[3][3]}
 	if !slices.Equal(bands, []any{1, 2, 3, 0}) {
 		t.Errorf("bands = %v", bands)
+	}
+	types := []any{resp.Points[0][4], resp.Points[1][4], resp.Points[2][4], resp.Points[3][4]}
+	if !slices.Equal(types, []any{"ftwz", "bonded", "", ""}) {
+		t.Errorf("types = %v", types)
 	}
 	if !slices.Equal(resp.BBox, []float64{72, 17, 75, 20}) {
 		t.Errorf("bbox = %v", resp.BBox)
@@ -275,7 +281,7 @@ func TestMapBandsAndCache(t *testing.T) {
 		t.Errorf("country view not cached: %d calls", h.store.mapCalls)
 	}
 	h.store.catalogV = 5
-	if _, etag, _ := h.svc.Map(ctx, nil, "IN", false); etag != `"map-IN-5"` || h.store.mapCalls != 2 {
+	if _, etag, _ := h.svc.Map(ctx, nil, "IN", false); etag != `"map2-IN-5"` || h.store.mapCalls != 2 {
 		t.Errorf("cache not invalidated: %q %d", etag, h.store.mapCalls)
 	}
 	// Filtered maps are never cached and carry no etag.

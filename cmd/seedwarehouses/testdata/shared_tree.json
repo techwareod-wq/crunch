@@ -1,0 +1,330 @@
+{
+ "nodes": [
+  {
+   "key": "warehouse",
+   "parentKey": "",
+   "name": "Warehouse",
+   "order": 1,
+   "system": true,
+   "public": true,
+   "filterable": false,
+   "filterPos": 0,
+   "fields": [
+    {
+     "key": "name",
+     "name": "Name",
+     "order": 1,
+     "type": "text",
+     "required": true,
+     "locked": true,
+     "public": true,
+     "filterable": false,
+     "filterPos": 0
+    },
+    {
+     "key": "description",
+     "name": "Description",
+     "order": 2,
+     "type": "longtext",
+     "required": false,
+     "locked": true,
+     "public": true,
+     "filterable": false,
+     "filterPos": 0
+    },
+    {
+     "key": "address",
+     "name": "Address",
+     "order": 3,
+     "type": "address",
+     "required": true,
+     "locked": true,
+     "public": true,
+     "filterable": false,
+     "filterPos": 0
+    },
+    {
+     "key": "location",
+     "name": "Location",
+     "order": 4,
+     "type": "location",
+     "required": true,
+     "locked": true,
+     "public": true,
+     "filterable": false,
+     "filterPos": 0
+    },
+    {
+     "key": "total_area",
+     "name": "Total area",
+     "order": 5,
+     "type": "area",
+     "required": true,
+     "locked": true,
+     "public": true,
+     "filterable": true,
+     "filterRow": "size",
+     "filterPos": 0
+    },
+    {
+     "key": "rent",
+     "name": "Rent",
+     "order": 6,
+     "type": "money",
+     "required": true,
+     "locked": true,
+     "public": true,
+     "filterable": false,
+     "filterPos": 0
+    },
+    {
+     "key": "operator_company",
+     "name": "Operator company",
+     "order": 7,
+     "type": "text",
+     "required": false,
+     "locked": false,
+     "public": false,
+     "filterable": false,
+     "filterPos": 0
+    },
+    {
+     "key": "height",
+     "name": "height",
+     "order": 8,
+     "type": "number",
+     "required": true,
+     "locked": false,
+     "unit": {
+      "family": "length"
+     },
+     "validations": [
+      {
+       "kind": "min",
+       "value": 10
+      }
+     ],
+     "public": false,
+     "filterable": true,
+     "filterPos": 0
+    }
+   ],
+   "version": 4
+  },
+  {
+   "key": "coldstorage",
+   "parentKey": "warehouse",
+   "name": "ColdStorage",
+   "order": 1,
+   "system": false,
+   "public": true,
+   "filterable": true,
+   "filterPos": 0,
+   "fields": [
+    {
+     "key": "temperature",
+     "name": "Temperature",
+     "order": 1,
+     "type": "text",
+     "required": false,
+     "locked": false,
+     "public": true,
+     "filterable": false,
+     "filterPos": 0
+    }
+   ],
+   "version": 3
+  },
+  {
+   "key": "temperature_control",
+   "parentKey": "coldstorage",
+   "name": "temperature control",
+   "order": 1,
+   "system": false,
+   "public": true,
+   "filterable": true,
+   "filterRow": "temp cont1",
+   "filterPos": 0,
+   "fields": [
+    {
+     "key": "temperature_range",
+     "name": "temperature range",
+     "order": 1,
+     "type": "range",
+     "required": true,
+     "locked": false,
+     "unit": {
+      "family": "temp",
+      "input": [
+       "C"
+      ]
+     },
+     "public": false,
+     "filterable": false,
+     "filterPos": 0
+    }
+   ],
+   "version": 4
+  },
+  {
+   "key": "heavymachinery",
+   "parentKey": "warehouse",
+   "name": "heavyMachinery",
+   "order": 2,
+   "system": false,
+   "public": true,
+   "filterable": true,
+   "filterPos": 0,
+   "fields": [],
+   "version": 2
+  },
+  {
+   "key": "dangerous_goods",
+   "parentKey": "warehouse",
+   "name": "Dangerous goods",
+   "order": 3,
+   "system": false,
+   "public": true,
+   "filterable": true,
+   "filterPos": 0,
+   "fields": [
+    {
+     "key": "class",
+     "name": "class",
+     "order": 1,
+     "type": "pick",
+     "required": false,
+     "locked": false,
+     "options": [
+      {
+       "key": "option_1",
+       "label": "option 1",
+       "order": 1
+      },
+      {
+       "key": "option2",
+       "label": "option2",
+       "order": 2
+      }
+     ],
+     "public": true,
+     "filterable": true,
+     "filterPos": 0
+    },
+    {
+     "key": "pg",
+     "name": "pg",
+     "order": 2,
+     "type": "number",
+     "required": true,
+     "locked": false,
+     "unit": {
+      "family": "count"
+     },
+     "validations": [
+      {
+       "kind": "max",
+       "value": 10.5,
+       "message": "cnt be more than 10.5"
+      },
+      {
+       "kind": "min",
+       "value": 1,
+       "message": "cnt be less than 10.5"
+      }
+     ],
+     "public": true,
+     "filterable": true,
+     "filterPos": 0
+    },
+    {
+     "key": "color",
+     "name": "color",
+     "order": 3,
+     "type": "pick",
+     "required": true,
+     "locked": false,
+     "options": [
+      {
+       "key": "red",
+       "label": "red",
+       "order": 1
+      },
+      {
+       "key": "yellow",
+       "label": "yellow",
+       "order": 2
+      },
+      {
+       "key": "orange",
+       "label": "orange",
+       "order": 3
+      }
+     ],
+     "public": true,
+     "filterable": true,
+     "filterPos": 0
+    }
+   ],
+   "version": 11
+  },
+  {
+   "key": "fire_noc",
+   "parentKey": "warehouse",
+   "name": "fire noc",
+   "order": 4,
+   "system": false,
+   "public": true,
+   "filterable": true,
+   "filterPos": 0,
+   "fields": [
+    {
+     "key": "isfiremngavailable",
+     "name": "isFireMngAvailable",
+     "order": 1,
+     "type": "pick",
+     "required": false,
+     "locked": false,
+     "options": [
+      {
+       "key": "yes",
+       "label": "yes",
+       "order": 1
+      },
+      {
+       "key": "no",
+       "label": "no",
+       "order": 2
+      }
+     ],
+     "public": true,
+     "filterable": true,
+     "filterPos": 0
+    }
+   ],
+   "version": 4
+  }
+ ],
+ "industries": [
+  {
+   "key": "dangerous_goods",
+   "name": "dangerous goods",
+   "order": 1,
+   "required": [
+    {
+     "node": "fire_noc",
+     "field": "isfiremngavailable",
+     "cmp": "eq",
+     "value": "yes"
+    }
+   ],
+   "preferred": [
+    {
+     "node": "coldstorage",
+     "cmp": "is_yes"
+    }
+   ],
+   "version": 1
+  }
+ ]
+}

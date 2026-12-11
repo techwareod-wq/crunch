@@ -1,0 +1,1067 @@
+{
+ "profile": "shared",
+ "queries": [
+  {
+   "id": "S01",
+   "label": "no filters",
+   "admin": false,
+   "filters": {},
+   "want": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B09",
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G07",
+    "K01",
+    "K02",
+    "K03",
+    "K04",
+    "K05",
+    "K06",
+    "K07",
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "O01",
+    "O02",
+    "O03",
+    "O04",
+    "O05",
+    "O06",
+    "O07",
+    "O08",
+    "O09"
+   ]
+  },
+  {
+   "id": "S02",
+   "label": "areaSqm 1000-5000",
+   "admin": false,
+   "filters": {
+    "areaSqm": {
+     "min": 1000,
+     "max": 5000
+    }
+   },
+   "want": [
+    "P01",
+    "P03",
+    "P04",
+    "P05",
+    "P07",
+    "P08",
+    "B03",
+    "B05",
+    "B06",
+    "G02",
+    "G03",
+    "G07",
+    "K02",
+    "K03",
+    "K04",
+    "K06",
+    "S01",
+    "S03",
+    "S04",
+    "S05",
+    "A03",
+    "O02",
+    "O04",
+    "O07",
+    "O08",
+    "O09"
+   ]
+  },
+  {
+   "id": "S03",
+   "label": "price max 20000 (on request passes)",
+   "admin": false,
+   "filters": {
+    "price": {
+     "perSqmMonthMax": 20000
+    }
+   },
+   "want": [
+    "P06",
+    "B07",
+    "K05",
+    "K07",
+    "S04",
+    "A01",
+    "A02",
+    "A04",
+    "O03",
+    "O04"
+   ]
+  },
+  {
+   "id": "S04",
+   "label": "chip coldstorage",
+   "admin": false,
+   "filters": {
+    "chips": [
+     "coldstorage"
+    ]
+   },
+   "want": [
+    "P01",
+    "P03",
+    "P08",
+    "B01",
+    "B05",
+    "B09",
+    "G02",
+    "G03",
+    "G05",
+    "K02",
+    "K03",
+    "S01",
+    "S04",
+    "A03",
+    "O01",
+    "O02",
+    "O08"
+   ]
+  },
+  {
+   "id": "S05",
+   "label": "chip coldstorage + includeUnverified",
+   "admin": false,
+   "filters": {
+    "chips": [
+     "coldstorage"
+    ],
+    "includeUnverified": true
+   },
+   "want": [
+    "P01",
+    "P03",
+    "P07",
+    "P08",
+    "B01",
+    "B05",
+    "B07",
+    "B09",
+    "G02",
+    "G03",
+    "G05",
+    "K02",
+    "K03",
+    "K04",
+    "S01",
+    "S04",
+    "A03",
+    "O01",
+    "O02",
+    "O08"
+   ]
+  },
+  {
+   "id": "S06",
+   "label": "chip temperature_control (child node)",
+   "admin": false,
+   "filters": {
+    "chips": [
+     "temperature_control"
+    ]
+   },
+   "want": [
+    "P01",
+    "P03",
+    "P08",
+    "B05",
+    "B09",
+    "G05",
+    "K02",
+    "K03",
+    "S01",
+    "S04",
+    "A03",
+    "O02",
+    "O08"
+   ]
+  },
+  {
+   "id": "S07",
+   "label": "chip temperature_control + includeUnverified",
+   "admin": false,
+   "filters": {
+    "chips": [
+     "temperature_control"
+    ],
+    "includeUnverified": true
+   },
+   "want": [
+    "P01",
+    "P03",
+    "P08",
+    "B05",
+    "B09",
+    "G02",
+    "G05",
+    "K02",
+    "K03",
+    "S01",
+    "S04",
+    "A03",
+    "O02",
+    "O08"
+   ]
+  },
+  {
+   "id": "S08",
+   "label": "chip heavymachinery",
+   "admin": false,
+   "filters": {
+    "chips": [
+     "heavymachinery"
+    ]
+   },
+   "want": [
+    "P01",
+    "P02",
+    "P06",
+    "P09",
+    "B01",
+    "B06",
+    "B09",
+    "G01",
+    "K01",
+    "K07",
+    "S02",
+    "A02",
+    "A04",
+    "O01",
+    "O03"
+   ]
+  },
+  {
+   "id": "S09",
+   "label": "chip heavymachinery + includeUnverified",
+   "admin": false,
+   "filters": {
+    "chips": [
+     "heavymachinery"
+    ],
+    "includeUnverified": true
+   },
+   "want": [
+    "P01",
+    "P02",
+    "P06",
+    "P09",
+    "B01",
+    "B06",
+    "B09",
+    "G01",
+    "K01",
+    "K04",
+    "K07",
+    "S02",
+    "A02",
+    "A04",
+    "O01",
+    "O03",
+    "O07"
+   ]
+  },
+  {
+   "id": "S10",
+   "label": "chip dangerous_goods",
+   "admin": false,
+   "filters": {
+    "chips": [
+     "dangerous_goods"
+    ]
+   },
+   "want": [
+    "P01",
+    "P04",
+    "P05",
+    "P06",
+    "B01",
+    "B03",
+    "B04",
+    "B09",
+    "G01",
+    "G05",
+    "K03",
+    "K07",
+    "S03",
+    "S05",
+    "A01",
+    "A02",
+    "O02",
+    "O03",
+    "O09"
+   ]
+  },
+  {
+   "id": "S11",
+   "label": "chip dangerous_goods + includeUnverified",
+   "admin": false,
+   "filters": {
+    "chips": [
+     "dangerous_goods"
+    ],
+    "includeUnverified": true
+   },
+   "want": [
+    "P01",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "B01",
+    "B03",
+    "B04",
+    "B06",
+    "B09",
+    "G01",
+    "G05",
+    "K03",
+    "K04",
+    "K07",
+    "S03",
+    "S05",
+    "A01",
+    "A02",
+    "O02",
+    "O03",
+    "O09"
+   ]
+  },
+  {
+   "id": "S12",
+   "label": "chip dangerous_goods.class:option_1",
+   "admin": false,
+   "filters": {
+    "chips": [
+     "dangerous_goods.class:option_1"
+    ]
+   },
+   "want": [
+    "P01",
+    "P06",
+    "B03",
+    "B09",
+    "K03",
+    "A01",
+    "O03"
+   ]
+  },
+  {
+   "id": "S13",
+   "label": "chip dangerous_goods.class:option2",
+   "admin": false,
+   "filters": {
+    "chips": [
+     "dangerous_goods.class:option2"
+    ]
+   },
+   "want": [
+    "P04",
+    "B01",
+    "B04",
+    "G05",
+    "K07",
+    "A02",
+    "O02",
+    "O09"
+   ]
+  },
+  {
+   "id": "S14",
+   "label": "chip dangerous_goods.color:red",
+   "admin": false,
+   "filters": {
+    "chips": [
+     "dangerous_goods.color:red"
+    ]
+   },
+   "want": [
+    "P01",
+    "P06",
+    "B03",
+    "G01",
+    "S03",
+    "A02",
+    "O03"
+   ]
+  },
+  {
+   "id": "S15",
+   "label": "chips color:yellow AND class:option2",
+   "admin": false,
+   "filters": {
+    "chips": [
+     "dangerous_goods.color:yellow",
+     "dangerous_goods.class:option2"
+    ]
+   },
+   "want": [
+    "P04",
+    "B01",
+    "K07",
+    "O02",
+    "O09"
+   ]
+  },
+  {
+   "id": "S16",
+   "label": "chip color:orange + includeUnverified (S05 color missing)",
+   "admin": false,
+   "filters": {
+    "chips": [
+     "dangerous_goods.color:orange"
+    ],
+    "includeUnverified": true
+   },
+   "want": [
+    "P05",
+    "P07",
+    "B04",
+    "B06",
+    "G05",
+    "K03",
+    "K04",
+    "S05",
+    "A01"
+   ]
+  },
+  {
+   "id": "S17",
+   "label": "chip fire_noc",
+   "admin": false,
+   "filters": {
+    "chips": [
+     "fire_noc"
+    ]
+   },
+   "want": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P06",
+    "P08",
+    "P09",
+    "B01",
+    "B02",
+    "B04",
+    "B06",
+    "B07",
+    "B09",
+    "G01",
+    "G02",
+    "G05",
+    "K01",
+    "K03",
+    "S01",
+    "S04",
+    "S05",
+    "A01",
+    "A03",
+    "O01",
+    "O02",
+    "O03",
+    "O04"
+   ]
+  },
+  {
+   "id": "S18",
+   "label": "chip fire_noc.isfiremngavailable:yes",
+   "admin": false,
+   "filters": {
+    "chips": [
+     "fire_noc.isfiremngavailable:yes"
+    ]
+   },
+   "want": [
+    "P01",
+    "P03",
+    "P04",
+    "P06",
+    "P08",
+    "B01",
+    "B04",
+    "B06",
+    "B07",
+    "B09",
+    "G02",
+    "G05",
+    "K01",
+    "K03",
+    "S01",
+    "S05",
+    "A01",
+    "O01",
+    "O02"
+   ]
+  },
+  {
+   "id": "S19",
+   "label": "chip fire_noc.isfiremngavailable:no",
+   "admin": false,
+   "filters": {
+    "chips": [
+     "fire_noc.isfiremngavailable:no"
+    ]
+   },
+   "want": [
+    "P02",
+    "B02",
+    "G01",
+    "A03",
+    "O03",
+    "O04"
+   ]
+  },
+  {
+   "id": "S20",
+   "label": "range dangerous_goods.pg exactly 1 (min boundary)",
+   "admin": false,
+   "filters": {
+    "ranges": {
+     "dangerous_goods.pg": {
+      "min": 1,
+      "max": 1
+     }
+    }
+   },
+   "want": [
+    "P04",
+    "K07"
+   ]
+  },
+  {
+   "id": "S21",
+   "label": "range dangerous_goods.pg min 10.5 (max boundary)",
+   "admin": false,
+   "filters": {
+    "ranges": {
+     "dangerous_goods.pg": {
+      "min": 10.5
+     }
+    }
+   },
+   "want": [
+    "P05",
+    "K03"
+   ]
+  },
+  {
+   "id": "S22",
+   "label": "range dangerous_goods.pg 3..7",
+   "admin": false,
+   "filters": {
+    "ranges": {
+     "dangerous_goods.pg": {
+      "min": 3,
+      "max": 7
+     }
+    }
+   },
+   "want": [
+    "P01",
+    "P06",
+    "B09",
+    "G01",
+    "G05",
+    "S03",
+    "S05",
+    "O02",
+    "O03"
+   ]
+  },
+  {
+   "id": "S23",
+   "label": "range dangerous_goods.pg min 5 + includeUnverified",
+   "admin": false,
+   "filters": {
+    "ranges": {
+     "dangerous_goods.pg": {
+      "min": 5
+     }
+    },
+    "includeUnverified": true
+   },
+   "want": [
+    "P01",
+    "P05",
+    "P07",
+    "B01",
+    "B04",
+    "B06",
+    "B09",
+    "G05",
+    "K03",
+    "K04",
+    "S03",
+    "A01",
+    "A02",
+    "O02",
+    "O03"
+   ]
+  },
+  {
+   "id": "S24",
+   "label": "range temperature_control.temperature_range max -18 (staff-only: dropped)",
+   "admin": false,
+   "filters": {
+    "ranges": {
+     "temperature_control.temperature_range": {
+      "max": -18
+     }
+    }
+   },
+   "want": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B09",
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G07",
+    "K01",
+    "K02",
+    "K03",
+    "K04",
+    "K05",
+    "K06",
+    "K07",
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "O01",
+    "O02",
+    "O03",
+    "O04",
+    "O05",
+    "O06",
+    "O07",
+    "O08",
+    "O09"
+   ]
+  },
+  {
+   "id": "S25",
+   "label": "industry dangerous_goods",
+   "admin": false,
+   "filters": {
+    "industries": [
+     "dangerous_goods"
+    ]
+   },
+   "want": [
+    "P01",
+    "P03",
+    "P04",
+    "P06",
+    "P08",
+    "B01",
+    "B04",
+    "B06",
+    "B09",
+    "G02",
+    "G05",
+    "K01",
+    "K03",
+    "S01",
+    "S05",
+    "A01",
+    "O01",
+    "O02"
+   ]
+  },
+  {
+   "id": "S26",
+   "label": "industry dangerous_goods + includeUnverified",
+   "admin": false,
+   "filters": {
+    "industries": [
+     "dangerous_goods"
+    ],
+    "includeUnverified": true
+   },
+   "want": [
+    "P01",
+    "P03",
+    "P04",
+    "P06",
+    "P07",
+    "P08",
+    "B01",
+    "B04",
+    "B06",
+    "B07",
+    "B09",
+    "G02",
+    "G05",
+    "K01",
+    "K03",
+    "K04",
+    "S01",
+    "S02",
+    "S05",
+    "A01",
+    "O01",
+    "O02"
+   ]
+  },
+  {
+   "id": "S27",
+   "label": "near Chakan 25 km, no expand",
+   "admin": false,
+   "filters": {
+    "location": {
+     "point": {
+      "lat": 18.76,
+      "lng": 73.86
+     }
+    },
+    "radiusKm": 25,
+    "autoExpand": false
+   },
+   "want": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P08",
+    "P09"
+   ]
+  },
+  {
+   "id": "S28",
+   "label": "near Chakan 50 km, no expand + fire_noc",
+   "admin": false,
+   "filters": {
+    "location": {
+     "point": {
+      "lat": 18.76,
+      "lng": 73.86
+     }
+    },
+    "radiusKm": 50,
+    "autoExpand": false,
+    "chips": [
+     "fire_noc"
+    ]
+   },
+   "want": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P06",
+    "P08",
+    "P09"
+   ]
+  },
+  {
+   "id": "S29",
+   "label": "near Bhiwandi 50 km + dangerous_goods chip + area >= 3000",
+   "admin": false,
+   "filters": {
+    "location": {
+     "point": {
+      "lat": 19.296,
+      "lng": 73.063
+     }
+    },
+    "radiusKm": 50,
+    "autoExpand": false,
+    "chips": [
+     "dangerous_goods"
+    ],
+    "areaSqm": {
+     "min": 3000
+    }
+   },
+   "want": [
+    "B01",
+    "B03",
+    "B04",
+    "B09"
+   ]
+  },
+  {
+   "id": "S30",
+   "label": "coldstorage AND heavymachinery AND isfiremngavailable:yes",
+   "admin": false,
+   "filters": {
+    "chips": [
+     "coldstorage",
+     "heavymachinery",
+     "fire_noc.isfiremngavailable:yes"
+    ]
+   },
+   "want": [
+    "P01",
+    "B01",
+    "B09",
+    "O01"
+   ]
+  },
+  {
+   "id": "S31",
+   "label": "chip coldstorage.temperature (text: dropped)",
+   "admin": false,
+   "filters": {
+    "chips": [
+     "coldstorage.temperature"
+    ]
+   },
+   "want": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B09",
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G07",
+    "K01",
+    "K02",
+    "K03",
+    "K04",
+    "K05",
+    "K06",
+    "K07",
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "O01",
+    "O02",
+    "O03",
+    "O04",
+    "O05",
+    "O06",
+    "O07",
+    "O08",
+    "O09"
+   ]
+  },
+  {
+   "id": "S32",
+   "label": "everything at once (empty)",
+   "admin": false,
+   "filters": {
+    "chips": [
+     "coldstorage",
+     "dangerous_goods.class:option2",
+     "fire_noc.isfiremngavailable:no"
+    ],
+    "industries": [
+     "dangerous_goods"
+    ]
+   },
+   "want": []
+  },
+  {
+   "id": "SA1",
+   "label": "ADMIN no filters + includeArchived",
+   "admin": true,
+   "filters": {
+    "includeArchived": true
+   },
+   "want": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B09",
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G07",
+    "K01",
+    "K02",
+    "K03",
+    "K04",
+    "K05",
+    "K06",
+    "K07",
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "O01",
+    "O02",
+    "O03",
+    "O04",
+    "O05",
+    "O06",
+    "O07",
+    "O08",
+    "O09"
+   ]
+  },
+  {
+   "id": "SA2",
+   "label": "ADMIN range temperature_control.temperature_range max -18",
+   "admin": true,
+   "filters": {
+    "ranges": {
+     "temperature_control.temperature_range": {
+      "max": -18
+     }
+    }
+   },
+   "want": [
+    "P01",
+    "B05",
+    "B09",
+    "K02",
+    "S04",
+    "A03"
+   ]
+  },
+  {
+   "id": "SA3",
+   "label": "ADMIN heavymachinery + fire_noc + includeArchived",
+   "admin": true,
+   "filters": {
+    "chips": [
+     "heavymachinery",
+     "fire_noc"
+    ],
+    "includeArchived": true
+   },
+   "want": [
+    "P01",
+    "P02",
+    "P06",
+    "P09",
+    "B01",
+    "B06",
+    "B08",
+    "B09",
+    "G01",
+    "K01",
+    "O01",
+    "O03"
+   ]
+  },
+  {
+   "id": "SA4",
+   "label": "ADMIN industry dangerous_goods + includeArchived",
+   "admin": true,
+   "filters": {
+    "industries": [
+     "dangerous_goods"
+    ],
+    "includeArchived": true
+   },
+   "want": [
+    "P01",
+    "P03",
+    "P04",
+    "P06",
+    "P08",
+    "B01",
+    "B04",
+    "B06",
+    "B08",
+    "B09",
+    "G02",
+    "G05",
+    "K01",
+    "K03",
+    "S01",
+    "S05",
+    "A01",
+    "O01",
+    "O02"
+   ]
+  }
+ ]
+}

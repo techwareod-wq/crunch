@@ -1,0 +1,1330 @@
+{
+ "profile": "local",
+ "queries": [
+  {
+   "id": "Q01",
+   "label": "no filters (public)",
+   "admin": false,
+   "filters": {},
+   "want": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B09",
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G07",
+    "K01",
+    "K02",
+    "K03",
+    "K04",
+    "K05",
+    "K06",
+    "K07",
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "O01",
+    "O02",
+    "O03",
+    "O04",
+    "O05",
+    "O06",
+    "O07",
+    "O08",
+    "O09"
+   ]
+  },
+  {
+   "id": "Q02",
+   "label": "areaSqm 1000\u20135000 (inclusive bounds)",
+   "admin": false,
+   "filters": {
+    "areaSqm": {
+     "min": 1000,
+     "max": 5000
+    }
+   },
+   "want": [
+    "P01",
+    "P03",
+    "P04",
+    "P05",
+    "P07",
+    "P08",
+    "B03",
+    "B05",
+    "B06",
+    "G02",
+    "G03",
+    "G07",
+    "K02",
+    "K03",
+    "K04",
+    "K06",
+    "S01",
+    "S03",
+    "S04",
+    "S05",
+    "A03",
+    "O02",
+    "O04",
+    "O07",
+    "O08",
+    "O09"
+   ]
+  },
+  {
+   "id": "Q03",
+   "label": "areaSqm min 20000",
+   "admin": false,
+   "filters": {
+    "areaSqm": {
+     "min": 20000
+    }
+   },
+   "want": [
+    "B01",
+    "A04"
+   ]
+  },
+  {
+   "id": "Q04",
+   "label": "areaSqm max 500",
+   "admin": false,
+   "filters": {
+    "areaSqm": {
+     "max": 500
+    }
+   },
+   "want": [
+    "G04",
+    "K05",
+    "O05",
+    "O06"
+   ]
+  },
+  {
+   "id": "Q05",
+   "label": "price max 20000 paise/sqm (\u20b9200/sqm) \u2014 on-request always pass",
+   "admin": false,
+   "filters": {
+    "price": {
+     "perSqmMonthMax": 20000
+    }
+   },
+   "want": [
+    "P06",
+    "B07",
+    "K05",
+    "K07",
+    "S04",
+    "A01",
+    "A02",
+    "A04",
+    "O03",
+    "O04"
+   ]
+  },
+  {
+   "id": "Q06",
+   "label": "price 25000\u201330000 paise/sqm",
+   "admin": false,
+   "filters": {
+    "price": {
+     "perSqmMonthMin": 25000,
+     "perSqmMonthMax": 30000
+    }
+   },
+   "want": [
+    "P02",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "B03",
+    "B04",
+    "B07",
+    "G01",
+    "G07",
+    "K06",
+    "S04"
+   ]
+  },
+  {
+   "id": "Q07",
+   "label": "price min 50000 (\u20b9500/sqm)",
+   "admin": false,
+   "filters": {
+    "price": {
+     "perSqmMonthMin": 50000
+    }
+   },
+   "want": [
+    "P06",
+    "B07",
+    "S04",
+    "O05",
+    "O06"
+   ]
+  },
+  {
+   "id": "Q08",
+   "label": "chip cold_storage",
+   "admin": false,
+   "filters": {
+    "chips": [
+     "cold_storage"
+    ]
+   },
+   "want": [
+    "P01",
+    "P03",
+    "P08",
+    "B05",
+    "B09",
+    "G02",
+    "G03",
+    "G05",
+    "K02",
+    "K03",
+    "S01",
+    "S04",
+    "A03",
+    "O02",
+    "O08"
+   ]
+  },
+  {
+   "id": "Q09",
+   "label": "chip cold_storage + includeUnverified",
+   "admin": false,
+   "filters": {
+    "chips": [
+     "cold_storage"
+    ],
+    "includeUnverified": true
+   },
+   "want": [
+    "P01",
+    "P03",
+    "P07",
+    "P08",
+    "B05",
+    "B09",
+    "G02",
+    "G03",
+    "G05",
+    "K02",
+    "K03",
+    "K04",
+    "S01",
+    "S04",
+    "A03",
+    "O02",
+    "O08"
+   ]
+  },
+  {
+   "id": "Q10",
+   "label": "chip cold_storage.humidity_control",
+   "admin": false,
+   "filters": {
+    "chips": [
+     "cold_storage.humidity_control"
+    ]
+   },
+   "want": [
+    "P01",
+    "P03",
+    "B09",
+    "G02",
+    "K02",
+    "K03",
+    "S01",
+    "S04",
+    "O02",
+    "O08"
+   ]
+  },
+  {
+   "id": "Q11",
+   "label": "chip blast_freezer",
+   "admin": false,
+   "filters": {
+    "chips": [
+     "blast_freezer"
+    ]
+   },
+   "want": [
+    "P01",
+    "B05",
+    "K02",
+    "S04",
+    "O02"
+   ]
+  },
+  {
+   "id": "Q12",
+   "label": "chip blast_freezer + includeUnverified",
+   "admin": false,
+   "filters": {
+    "chips": [
+     "blast_freezer"
+    ],
+    "includeUnverified": true
+   },
+   "want": [
+    "P01",
+    "B05",
+    "G02",
+    "K02",
+    "S04",
+    "O02"
+   ]
+  },
+  {
+   "id": "Q13",
+   "label": "chip hazmat.classes:class_3",
+   "admin": false,
+   "filters": {
+    "chips": [
+     "hazmat.classes:class_3"
+    ]
+   },
+   "want": [
+    "P06",
+    "B04",
+    "G05",
+    "A01",
+    "O03"
+   ]
+  },
+  {
+   "id": "Q14",
+   "label": "chips hazmat.classes:class_2 AND hazmat.classes:class_8",
+   "admin": false,
+   "filters": {
+    "chips": [
+     "hazmat.classes:class_2",
+     "hazmat.classes:class_8"
+    ]
+   },
+   "want": [
+    "B04",
+    "B09"
+   ]
+  },
+  {
+   "id": "Q15",
+   "label": "chip hazmat + includeUnverified",
+   "admin": false,
+   "filters": {
+    "chips": [
+     "hazmat"
+    ],
+    "includeUnverified": true
+   },
+   "want": [
+    "P06",
+    "B03",
+    "B04",
+    "B06",
+    "B09",
+    "G05",
+    "K04",
+    "S03",
+    "A01",
+    "O03"
+   ]
+  },
+  {
+   "id": "Q16",
+   "label": "chip building.construction:peb",
+   "admin": false,
+   "filters": {
+    "chips": [
+     "building.construction:peb"
+    ]
+   },
+   "want": [
+    "P02",
+    "P05",
+    "P06",
+    "P09",
+    "B01",
+    "B04",
+    "B07",
+    "B09",
+    "G01",
+    "G05",
+    "K01",
+    "K07",
+    "S02",
+    "A01",
+    "A02",
+    "A04",
+    "O01",
+    "O03"
+   ]
+  },
+  {
+   "id": "Q17",
+   "label": "chip building.construction:shed",
+   "admin": false,
+   "filters": {
+    "chips": [
+     "building.construction:shed"
+    ]
+   },
+   "want": [
+    "P04",
+    "B02",
+    "K05",
+    "S05",
+    "O04",
+    "O05",
+    "O06",
+    "O08"
+   ]
+  },
+  {
+   "id": "Q18",
+   "label": "chip building (node not filterable \u2192 dropped)",
+   "admin": false,
+   "filters": {
+    "chips": [
+     "building"
+    ]
+   },
+   "want": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B09",
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G07",
+    "K01",
+    "K02",
+    "K03",
+    "K04",
+    "K05",
+    "K06",
+    "K07",
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "O01",
+    "O02",
+    "O03",
+    "O04",
+    "O05",
+    "O06",
+    "O07",
+    "O08",
+    "O09"
+   ]
+  },
+  {
+   "id": "Q19",
+   "label": "chips security.cctv AND security.guards_24x7",
+   "admin": false,
+   "filters": {
+    "chips": [
+     "security.cctv",
+     "security.guards_24x7"
+    ]
+   },
+   "want": [
+    "P01",
+    "P03",
+    "B01",
+    "B09",
+    "G01",
+    "K03",
+    "A01"
+   ]
+  },
+  {
+   "id": "Q20",
+   "label": "chip insurance.insured, PUBLIC (staff-only \u2192 dropped)",
+   "admin": false,
+   "filters": {
+    "chips": [
+     "insurance.insured"
+    ]
+   },
+   "want": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B09",
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G07",
+    "K01",
+    "K02",
+    "K03",
+    "K04",
+    "K05",
+    "K06",
+    "K07",
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "O01",
+    "O02",
+    "O03",
+    "O04",
+    "O05",
+    "O06",
+    "O07",
+    "O08",
+    "O09"
+   ]
+  },
+  {
+   "id": "Q21",
+   "label": "range cold_storage.temperature max -18 (min \u2264 -18)",
+   "admin": false,
+   "filters": {
+    "ranges": {
+     "cold_storage.temperature": {
+      "max": -18
+     }
+    }
+   },
+   "want": [
+    "P01",
+    "B05",
+    "B09",
+    "K02",
+    "S04",
+    "A03"
+   ]
+  },
+  {
+   "id": "Q22",
+   "label": "range cold_storage.temperature 2..8 (overlap)",
+   "admin": false,
+   "filters": {
+    "ranges": {
+     "cold_storage.temperature": {
+      "min": 2,
+      "max": 8
+     }
+    }
+   },
+   "want": [
+    "P03",
+    "G02",
+    "G03",
+    "K03",
+    "S01",
+    "O02"
+   ]
+  },
+  {
+   "id": "Q23",
+   "label": "range cold_storage.temperature min 0 (max \u2265 0)",
+   "admin": false,
+   "filters": {
+    "ranges": {
+     "cold_storage.temperature": {
+      "min": 0
+     }
+    }
+   },
+   "want": [
+    "P03",
+    "G02",
+    "G03",
+    "G05",
+    "K03",
+    "S01",
+    "O02",
+    "O08"
+   ]
+  },
+  {
+   "id": "Q24",
+   "label": "range docks.dock_doors min 4",
+   "admin": false,
+   "filters": {
+    "ranges": {
+     "docks.dock_doors": {
+      "min": 4
+     }
+    }
+   },
+   "want": [
+    "P01",
+    "P02",
+    "P04",
+    "P06",
+    "B01",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B09",
+    "G01",
+    "G05",
+    "K01",
+    "K02",
+    "K07",
+    "S01",
+    "S02",
+    "S03",
+    "A01",
+    "A02",
+    "A04",
+    "O01",
+    "O02",
+    "O03",
+    "O04",
+    "O09"
+   ]
+  },
+  {
+   "id": "Q25",
+   "label": "range docks.dock_doors min 4 + includeUnverified",
+   "admin": false,
+   "filters": {
+    "ranges": {
+     "docks.dock_doors": {
+      "min": 4
+     }
+    },
+    "includeUnverified": true
+   },
+   "want": [
+    "P01",
+    "P02",
+    "P04",
+    "P06",
+    "P07",
+    "B01",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B09",
+    "G01",
+    "G05",
+    "K01",
+    "K02",
+    "K04",
+    "K07",
+    "S01",
+    "S02",
+    "S03",
+    "S05",
+    "A01",
+    "A02",
+    "A04",
+    "O01",
+    "O02",
+    "O03",
+    "O04",
+    "O09"
+   ]
+  },
+  {
+   "id": "Q26",
+   "label": "range docks.dock_ratio min 2",
+   "admin": false,
+   "filters": {
+    "ranges": {
+     "docks.dock_ratio": {
+      "min": 2
+     }
+    }
+   },
+   "want": [
+    "P04",
+    "P09",
+    "B02",
+    "G04",
+    "K05",
+    "O05",
+    "O06"
+   ]
+  },
+  {
+   "id": "Q27",
+   "label": "range building.clear_height min 9",
+   "admin": false,
+   "filters": {
+    "ranges": {
+     "building.clear_height": {
+      "min": 9
+     }
+    }
+   },
+   "want": [
+    "P01",
+    "P02",
+    "P04",
+    "P05",
+    "P06",
+    "P09",
+    "B01",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B09",
+    "G01",
+    "G05",
+    "K01",
+    "K02",
+    "K07",
+    "S01",
+    "S02",
+    "S03",
+    "A01",
+    "A02",
+    "A04",
+    "O02",
+    "O03"
+   ]
+  },
+  {
+   "id": "Q28",
+   "label": "range blast_freezer.capacity_mt min 50",
+   "admin": false,
+   "filters": {
+    "ranges": {
+     "blast_freezer.capacity_mt": {
+      "min": 50
+     }
+    }
+   },
+   "want": [
+    "P01",
+    "B05",
+    "K02"
+   ]
+  },
+  {
+   "id": "Q29",
+   "label": "range building.floor_load min 5",
+   "admin": false,
+   "filters": {
+    "ranges": {
+     "building.floor_load": {
+      "min": 5
+     }
+    }
+   },
+   "want": [
+    "P01",
+    "B01",
+    "O09"
+   ]
+  },
+  {
+   "id": "Q30",
+   "label": "industry pharma",
+   "admin": false,
+   "filters": {
+    "industries": [
+     "pharma"
+    ]
+   },
+   "want": [
+    "P01",
+    "P03",
+    "B05",
+    "B09",
+    "G02",
+    "G03",
+    "K02",
+    "K03",
+    "S01",
+    "S04",
+    "A03",
+    "O02"
+   ]
+  },
+  {
+   "id": "Q31",
+   "label": "industry pharma + includeUnverified",
+   "admin": false,
+   "filters": {
+    "industries": [
+     "pharma"
+    ],
+    "includeUnverified": true
+   },
+   "want": [
+    "P01",
+    "P03",
+    "P07",
+    "P08",
+    "B05",
+    "B09",
+    "G02",
+    "G03",
+    "K02",
+    "K03",
+    "K04",
+    "S01",
+    "S04",
+    "A03",
+    "O02"
+   ]
+  },
+  {
+   "id": "Q32",
+   "label": "industry ecommerce",
+   "admin": false,
+   "filters": {
+    "industries": [
+     "ecommerce"
+    ]
+   },
+   "want": [
+    "P01",
+    "P02",
+    "P04",
+    "P06",
+    "B01",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B09",
+    "G01",
+    "G05",
+    "K01",
+    "K02",
+    "K07",
+    "S01",
+    "S02",
+    "S03",
+    "A01",
+    "A02",
+    "A04",
+    "O01",
+    "O02",
+    "O03",
+    "O04",
+    "O09"
+   ]
+  },
+  {
+   "id": "Q33",
+   "label": "industry chemicals",
+   "admin": false,
+   "filters": {
+    "industries": [
+     "chemicals"
+    ]
+   },
+   "want": [
+    "P06",
+    "B04",
+    "G05",
+    "A01",
+    "O03"
+   ]
+  },
+  {
+   "id": "Q34",
+   "label": "industries pharma AND ecommerce",
+   "admin": false,
+   "filters": {
+    "industries": [
+     "pharma",
+     "ecommerce"
+    ]
+   },
+   "want": [
+    "P01",
+    "B05",
+    "B09",
+    "K02",
+    "S01",
+    "O02"
+   ]
+  },
+  {
+   "id": "Q35",
+   "label": "near Chakan, 25 km, autoExpand=false",
+   "admin": false,
+   "filters": {
+    "location": {
+     "point": {
+      "lat": 18.76,
+      "lng": 73.86
+     }
+    },
+    "radiusKm": 25,
+    "autoExpand": false
+   },
+   "want": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P08",
+    "P09"
+   ]
+  },
+  {
+   "id": "Q36",
+   "label": "near Chakan, 25 km, autoExpand=true",
+   "admin": false,
+   "filters": {
+    "location": {
+     "point": {
+      "lat": 18.76,
+      "lng": 73.86
+     }
+    },
+    "radiusKm": 25,
+    "autoExpand": true
+   },
+   "want": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P08",
+    "P09"
+   ]
+  },
+  {
+   "id": "Q37",
+   "label": "near Chakan, 50 km, autoExpand=false",
+   "admin": false,
+   "filters": {
+    "location": {
+     "point": {
+      "lat": 18.76,
+      "lng": 73.86
+     }
+    },
+    "radiusKm": 50,
+    "autoExpand": false
+   },
+   "want": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09"
+   ]
+  },
+  {
+   "id": "Q38",
+   "label": "near Guwahati, 25 km, autoExpand=false",
+   "admin": false,
+   "filters": {
+    "location": {
+     "point": {
+      "lat": 26.144,
+      "lng": 91.736
+     }
+    },
+    "radiusKm": 25,
+    "autoExpand": false
+   },
+   "want": [
+    "O05",
+    "O06"
+   ]
+  },
+  {
+   "id": "Q39",
+   "label": "near Hoskote 25 km autoExpand=true + chip cold_storage",
+   "admin": false,
+   "filters": {
+    "location": {
+     "point": {
+      "lat": 13.07,
+      "lng": 77.798
+     }
+    },
+    "radiusKm": 25,
+    "autoExpand": true,
+    "chips": [
+     "cold_storage"
+    ]
+   },
+   "want": [
+    "K02",
+    "K03",
+    "S01"
+   ]
+  },
+  {
+   "id": "Q40",
+   "label": "near Bhiwandi 50 km + area \u2265 3000 + doors \u2265 4 + price \u2264 30000",
+   "admin": false,
+   "filters": {
+    "location": {
+     "point": {
+      "lat": 19.296,
+      "lng": 73.063
+     }
+    },
+    "radiusKm": 50,
+    "autoExpand": false,
+    "areaSqm": {
+     "min": 3000
+    },
+    "price": {
+     "perSqmMonthMax": 30000
+    },
+    "ranges": {
+     "docks.dock_doors": {
+      "min": 4
+     }
+    }
+   },
+   "want": [
+    "B01",
+    "B03",
+    "B04",
+    "B06",
+    "B07"
+   ]
+  },
+  {
+   "id": "Q41",
+   "label": "near Sriperumbudur 50 km + pharma",
+   "admin": false,
+   "filters": {
+    "location": {
+     "point": {
+      "lat": 12.968,
+      "lng": 79.942
+     }
+    },
+    "radiusKm": 50,
+    "autoExpand": false,
+    "industries": [
+     "pharma"
+    ]
+   },
+   "want": [
+    "S01",
+    "S04"
+   ]
+  },
+  {
+   "id": "Q42",
+   "label": "chemicals + chip security.cctv",
+   "admin": false,
+   "filters": {
+    "chips": [
+     "security.cctv"
+    ],
+    "industries": [
+     "chemicals"
+    ]
+   },
+   "want": [
+    "P06",
+    "A01"
+   ]
+  },
+  {
+   "id": "Q43",
+   "label": "cold_storage + temp max -18 + price \u2264 40000 + area \u2265 2000",
+   "admin": false,
+   "filters": {
+    "areaSqm": {
+     "min": 2000
+    },
+    "price": {
+     "perSqmMonthMax": 40000
+    },
+    "chips": [
+     "cold_storage"
+    ],
+    "ranges": {
+     "cold_storage.temperature": {
+      "max": -18
+     }
+    }
+   },
+   "want": [
+    "P01",
+    "B09",
+    "S04"
+   ]
+  },
+  {
+   "id": "Q44",
+   "label": "everything at once (should be empty)",
+   "admin": false,
+   "filters": {
+    "areaSqm": {
+     "min": 100000
+    },
+    "chips": [
+     "hazmat.classes:class_3",
+     "cold_storage"
+    ],
+    "industries": [
+     "pharma",
+     "ecommerce",
+     "chemicals"
+    ]
+   },
+   "want": []
+  },
+  {
+   "id": "A1",
+   "label": "ADMIN no filters + includeArchived",
+   "admin": true,
+   "filters": {
+    "includeArchived": true
+   },
+   "want": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B09",
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G07",
+    "K01",
+    "K02",
+    "K03",
+    "K04",
+    "K05",
+    "K06",
+    "K07",
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "O01",
+    "O02",
+    "O03",
+    "O04",
+    "O05",
+    "O06",
+    "O07",
+    "O08",
+    "O09"
+   ]
+  },
+  {
+   "id": "A2",
+   "label": "ADMIN chip insurance.insured",
+   "admin": true,
+   "filters": {
+    "chips": [
+     "insurance.insured"
+    ]
+   },
+   "want": [
+    "P01",
+    "K03",
+    "O07"
+   ]
+  },
+  {
+   "id": "A3",
+   "label": "ADMIN chip building (node chip allowed for admin)",
+   "admin": true,
+   "filters": {
+    "chips": [
+     "building"
+    ]
+   },
+   "want": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P08",
+    "P09",
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B09",
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G07",
+    "K01",
+    "K02",
+    "K03",
+    "K05",
+    "K06",
+    "K07",
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "O01",
+    "O02",
+    "O03",
+    "O04",
+    "O05",
+    "O06",
+    "O07",
+    "O08",
+    "O09"
+   ]
+  },
+  {
+   "id": "A4",
+   "label": "ADMIN ecommerce + includeArchived",
+   "admin": true,
+   "filters": {
+    "industries": [
+     "ecommerce"
+    ],
+    "includeArchived": true
+   },
+   "want": [
+    "P01",
+    "P02",
+    "P04",
+    "P06",
+    "B01",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B09",
+    "G01",
+    "G05",
+    "K01",
+    "K02",
+    "K07",
+    "S01",
+    "S02",
+    "S03",
+    "A01",
+    "A02",
+    "A04",
+    "O01",
+    "O02",
+    "O03",
+    "O04",
+    "O09"
+   ]
+  }
+ ]
+}

@@ -4,10 +4,12 @@
 package dto
 
 // MapResponse is GET /v1/public/search/map: compact pins the browser
-// clusters (D-077). Each point is [shortId, lat, lng, priceBand]; priceBand
-// is 0 = no price / on request, 1–3 = cheapest → dearest third.
+// clusters (D-077). Each point is [shortId, lat, lng, priceBand, type];
+// priceBand is 0 = no price / on request, 1–3 = cheapest → dearest third;
+// type is the warehouse.type option ("general", "ftwz", "bonded", "" = none)
+// for the pin colour.
 type MapResponse struct {
-	Points [][4]any  `json:"points"`
+	Points [][5]any  `json:"points"`
 	BBox   []float64 `json:"bbox"` // [minLng, minLat, maxLng, maxLat]; empty without points
 	Total  int       `json:"total"`
 	// AdminPoints (admin map only) holds each point's warehouse id and
