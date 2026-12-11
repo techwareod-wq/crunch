@@ -136,7 +136,10 @@ warehousehub:
   aisearch:
     # Feature flag. Off: /v1/public/search/ai and reembed-all return 404,
     # approve queues no embed jobs. Structured search is unaffected.
-    enabled: false
+    # On to match the frontend's NEXT_PUBLIC_AI_SEARCH=true (the home search
+    # bar). Without ANTHROPIC_API_KEY / GROQ_API_KEY it runs the basic parse;
+    # without VOYAGE_API_KEY there are no similar-match fallbacks.
+    enabled: true
     # Extraction model (D-080) and its hard deadline; past it the search runs
     # on the regex pre-parse (D-088).
     model: claude-sonnet-5
