@@ -35,9 +35,6 @@ var (
 	typePhrases = map[string]string{"general": "general type", "bonded": "bonded type", "ftwz": "FTWZ type"}
 )
 
-// industryLabels are the supported industries (others are ignored).
-var industryLabels = map[string]string{"pharma": "Pharma", "ecommerce": "E-commerce", "chemicals": "Chemicals"}
-
 // matchCandidate is one live listing as read for the wizard.
 type matchCandidate struct {
 	ShortID       string           `bson:"short_id"`
@@ -79,9 +76,20 @@ type criteria struct {
 	Type       string // "" = any
 	NeededSqm  float64
 	DG, Cold   bool
-	Industries []string // supported, deduplicated, request order
-	NearPort   bool
-	NearRail   bool
+	Industries []string // deduplicated, request order; HandleMatch keeps only known keys
+	// IndustryNames maps each industry key to its display name (from the
+	// industries collection).
+	IndustryNames map[string]string
+	NearPort      bool
+	NearRail      bool
+}
+
+// industryName is ind's display name, or the key when it has none.
+func (c criteria) industryName(ind string) string {
+	if n := c.IndustryNames[ind]; n != "" {
+		return n
+	}
+	return ind
 }
 
 // minSqm is the smallest total area that passes the hard filter.
@@ -217,9 +225,9 @@ func score(q criteria, c matchCandidate) scored {
 		s.Score += pts
 		switch v {
 		case domain.VerdictFit:
-			s.Matched = append(s.Matched, match{Label: industryLabels[ind] + " fit", Phrase: industryLabels[ind] + " fit"})
+			s.Matched = append(s.Matched, match{Label: q.industryName(ind) + " fit", Phrase: q.industryName(ind) + " fit"})
 		case domain.VerdictPartial:
-			s.Matched = append(s.Matched, match{Label: industryLabels[ind] + " partial fit", Phrase: "partial " + industryLabels[ind] + " fit"})
+			s.Matched = append(s.Matched, match{Label: q.industryName(ind) + " partial fit", Phrase: "partial " + q.industryName(ind) + " fit"})
 		}
 	}
 

@@ -27,6 +27,14 @@ func Handle(appCtx *config.AppContext) {
 		AllowCORS().
 		WithLogEnabled()
 
+	middleware.Handle("/v1/public/finder/industries", http.HandlerFunc(HandleIndustries)).
+		WithOptionalJWT().
+		WithMethods(http.MethodGet).
+		With(appCtx.Middleware()).
+		With(limit.Middleware).
+		AllowCORS().
+		WithLogEnabled()
+
 	middleware.Handle("/v1/public/finder/match", http.HandlerFunc(HandleMatch)).
 		WithOptionalJWT().
 		With(middleware.DeserializeJson[matchRequest]()).

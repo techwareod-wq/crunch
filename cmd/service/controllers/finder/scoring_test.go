@@ -66,7 +66,7 @@ func TestIndustryPoints(t *testing.T) {
 	}
 
 	// Max counts only the selected industries; matchPercent rounds.
-	q := criteria{City: "Pune", NeededSqm: 1000, Industries: []string{"pharma", "ecommerce"}}
+	q := criteria{City: "Pune", NeededSqm: 1000, Industries: []string{"pharma", "ecommerce"}, IndustryNames: map[string]string{"pharma": "Pharma", "ecommerce": "E-commerce"}}
 	s := score(q, matchCandidate{TotalSqm: 1000, Fit: fit})
 	if s.Score != 57 || s.Max != 70 || s.Percent() != 81 {
 		t.Errorf("score %d/%d = %d%%, want 57/70 = 81%%", s.Score, s.Max, s.Percent())

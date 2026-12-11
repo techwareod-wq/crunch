@@ -76,6 +76,14 @@ func HandleMatch(w http.ResponseWriter, r *http.Request) {
 		middleware.SendJSONResponse(w, r, http.StatusOK, matchResponse{Results: []matchCard{}, Message: msgPlaceCleanedAway})
 		return
 	}
+	if len(q.Industries) > 0 {
+		inds, err := listIndustries(r)
+		if err != nil {
+			internalErr(w, r, "finder: list industries failed", err)
+			return
+		}
+		q = q.withKnownIndustries(inds)
+	}
 
 	cur, err := models.Collection(collWarehouses).Find(r.Context(), matchFilter(q), options.Find().SetProjection(bson.M{
 		"short_id": 1, "slug": 1, "name": 1, "city": 1, "locality": 1, "loc": 1, "total_sqm": 1, "price": 1,
@@ -139,7 +147,7 @@ func parseCriteria(req matchRequest) (criteria, string) {
 	}
 	for _, ind := range req.Industries {
 		ind = strings.ToLower(strings.TrimSpace(ind))
-		if industryLabels[ind] != "" && !slices.Contains(q.Industries, ind) {
+		if ind != "" && !slices.Contains(q.Industries, ind) {
 			q.Industries = append(q.Industries, ind)
 		}
 	}
