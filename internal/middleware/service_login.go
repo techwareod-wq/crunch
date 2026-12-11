@@ -23,11 +23,12 @@ var (
 const minAdminServiceTokenLen = 32
 
 // SetAdminServiceLogin turns the service login on (both set) or off (both
-// empty). Call once at startup, before serving.
+// empty). Call once at startup, before serving. An invalid config returns an
+// error and leaves the login off.
 func SetAdminServiceLogin(token, email string) error {
 	token, email = strings.TrimSpace(token), strings.ToLower(strings.TrimSpace(email))
+	adminServiceToken, adminServiceEmail = "", ""
 	if token == "" && email == "" {
-		adminServiceToken, adminServiceEmail = "", ""
 		return nil
 	}
 	if token == "" || email == "" {

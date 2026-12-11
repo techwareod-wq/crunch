@@ -44,9 +44,9 @@ func main() {
 
 	// The frontend's hardcoded admin login: its server sends this token instead
 	// of a Clerk JWT and acts as the configured staff account. Off when unset.
+	// A bad config only disables that login; it must never take the API down.
 	if err := middleware.SetAdminServiceLogin(appCtx.Config.Clerk.AdminServiceToken, appCtx.Config.Clerk.AdminServiceEmail); err != nil {
-		log.Error("invalid admin service login config", "error", err)
-		os.Exit(1)
+		log.Error("admin service login disabled: invalid config", "error", err)
 	}
 
 	loadAppAPIs(appCtx)
