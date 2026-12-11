@@ -62,6 +62,10 @@ const (
 type ClerkConfig struct {
 	SecretKey     string
 	WebhookSecret string
+	// AdminServiceToken / AdminServiceEmail: the frontend's hardcoded admin
+	// login (see middleware.SetAdminServiceLogin). Both empty = off.
+	AdminServiceToken string
+	AdminServiceEmail string
 }
 
 type EnvConfig struct {
@@ -289,6 +293,8 @@ func (c *AppConfig) LoadEnvConfig() {
 func (c *AppConfig) LoadClerkConfig() {
 	c.Clerk.SecretKey = os.Getenv("CLERK_SECRET_KEY")
 	c.Clerk.WebhookSecret = os.Getenv("CLERK_WEBHOOK_SECRET")
+	c.Clerk.AdminServiceToken = os.Getenv("ADMIN_SERVICE_TOKEN")
+	c.Clerk.AdminServiceEmail = os.Getenv("ADMIN_SERVICE_EMAIL")
 }
 
 func (c *AppConfig) LoadAWSConfig() {

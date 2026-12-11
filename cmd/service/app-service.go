@@ -42,6 +42,13 @@ func main() {
 	// sent directly to the server's IP are rejected. Empty list = unrestricted.
 	middleware.SetAllowedHosts(appCtx.Config.Server.AllowedHosts)
 
+	// The frontend's hardcoded admin login: its server sends this token instead
+	// of a Clerk JWT and acts as the configured staff account. Off when unset.
+	if err := middleware.SetAdminServiceLogin(appCtx.Config.Clerk.AdminServiceToken, appCtx.Config.Clerk.AdminServiceEmail); err != nil {
+		log.Error("invalid admin service login config", "error", err)
+		os.Exit(1)
+	}
+
 	loadAppAPIs(appCtx)
 
 	middleware.RegisterAll(nil)

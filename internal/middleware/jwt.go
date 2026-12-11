@@ -51,6 +51,10 @@ func doClerkAuthentication(r *http.Request) (context.Context, error) {
 
 	tokenStr := ah[bearerPrefixLen:]
 
+	if isAdminServiceToken(tokenStr) {
+		return adminServiceContext(r)
+	}
+
 	claims, err := clerkjwt.Verify(r.Context(), &clerkjwt.VerifyParams{
 		Token: tokenStr,
 	})
