@@ -2,8 +2,10 @@ package domain
 
 import (
 	"context"
-	"github.com/atharva-ng/crunch/internal/models"
 	"math"
+	"slices"
+
+	"github.com/atharva-ng/crunch/internal/models"
 
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )
@@ -11,21 +13,35 @@ import (
 // Catalog rules and DTOs shared across modules (spec 03). The stored shapes
 // (Warehouse, Revision, Media, WarehouseRent, Content…) are in internal/models.
 
-// Rent bases (the root `rent` field's Money.Basis).
+// Rent bases (the root `rent` field's Money.Basis). The monthly ones are
+// comparable (NormalizePrice turns them into a per-sq-m-month price for the
+// price filter and sort); the others keep the owner's own unit and period
+// and are never converted, so they have no comparable price.
 const (
 	BasisPerSqftMonth = "per_sqft_month"
 	BasisPerSqmMonth  = "per_sqm_month"
 	BasisFlatMonth    = "flat_month"
+
+	BasisPerSqftDay       = "per_sqft_day"
+	BasisPerSqmWeek       = "per_sqm_week"
+	BasisPerContainerWeek = "per_container_week"
 )
+
+// RentBases lists every rent basis, monthly ones first.
+var RentBases = []string{
+	BasisPerSqftMonth, BasisPerSqmMonth, BasisFlatMonth,
+	BasisPerSqftDay, BasisPerSqmWeek, BasisPerContainerWeek,
+}
 
 // ValidBasis reports whether b is a rent basis.
 func ValidBasis(b string) bool {
-	return b == BasisPerSqftMonth || b == BasisPerSqmMonth || b == BasisFlatMonth
+	return slices.Contains(RentBases, b)
 }
 
 // NormalizePrice converts the headline rent (D-058, D-131): per sq ft × 10.7639,
 // per sq m as is, flat ÷ total area (approx). ok is false when there is no
-// usable price (unknown basis, or flat rent without a total area).
+// usable price (a non-monthly or unknown basis, or flat rent without a total
+// area): those rents are shown as entered but not price-filtered.
 func NormalizePrice(m models.Money, totalSqm float64) (models.Price, bool) {
 	p := models.Price{Currency: m.Currency, Basis: m.Basis}
 	if m.OnRequest {

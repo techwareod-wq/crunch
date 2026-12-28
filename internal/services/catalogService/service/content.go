@@ -150,8 +150,8 @@ func submitProblems(snap *domain.Snapshot, c models.ListingContent) []string {
 		out = append(out, "warehouse.total_area: must be greater than 0")
 	}
 	if rent, ok := rootValue[models.Money](a, fieldRent); ok && !rent.OnRequest && !domain.ValidBasis(rent.Basis) {
-		out = append(out, fmt.Sprintf("warehouse.rent: basis must be %s, %s or %s (or price on request)",
-			domain.BasisPerSqftMonth, domain.BasisPerSqmMonth, domain.BasisFlatMonth))
+		out = append(out, fmt.Sprintf("warehouse.rent: basis must be one of %s (or price on request)",
+			strings.Join(domain.RentBases, ", ")))
 	}
 	return out
 }

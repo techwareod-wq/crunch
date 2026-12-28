@@ -20,6 +20,10 @@ func TestNormalizePrice(t *testing.T) {
 		{"flat ÷ total area (D-131)", models.Money{Amount: 1000000, Currency: "INR", Basis: BasisFlatMonth}, 2000, 500, true, true},
 		{"flat without area", models.Money{Amount: 1000000, Currency: "INR", Basis: BasisFlatMonth}, 0, 0, false, false},
 		{"unknown basis", models.Money{Amount: 1, Currency: "INR", Basis: "weekly"}, 100, 0, false, false},
+		// Non-monthly bases are kept as entered, never converted.
+		{"per sq m per week", models.Money{Amount: 11000, Currency: "INR", Basis: BasisPerSqmWeek}, 100, 0, false, false},
+		{"per sq ft per day", models.Money{Amount: 3700, Currency: "INR", Basis: BasisPerSqftDay}, 100, 0, false, false},
+		{"per container per week", models.Money{Amount: 460000, Currency: "INR", Basis: BasisPerContainerWeek}, 100, 0, false, false},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
@@ -32,6 +36,19 @@ func TestNormalizePrice(t *testing.T) {
 	p, ok := NormalizePrice(models.Money{Currency: "INR", OnRequest: true}, 0)
 	if !ok || !p.OnRequest {
 		t.Fatalf("on request: %+v", p)
+	}
+}
+
+func TestValidBasis(t *testing.T) {
+	for _, b := range []string{BasisPerSqftMonth, BasisPerSqmMonth, BasisFlatMonth, BasisPerSqftDay, BasisPerSqmWeek, BasisPerContainerWeek} {
+		if !ValidBasis(b) {
+			t.Errorf("%s should be valid", b)
+		}
+	}
+	for _, b := range []string{"", "weekly", "per_sqft_week"} {
+		if ValidBasis(b) {
+			t.Errorf("%q should not be valid", b)
+		}
 	}
 }
 
